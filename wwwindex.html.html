@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 XITERS PRO</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+user-select:none;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:black;
+}
+
+/* FUNDO NINJA */
+.bg{
+position:absolute;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at center, rgba(255,0,0,0.25), rgba(0,0,0,0.95)),
+url("https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=1200&q=80");
+background-size:cover;
+background-position:center;
+filter:brightness(0.35) contrast(1.6);
+animation:zoom 10s ease-in-out infinite alternate;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.05);}
+}
+
+/* LOGIN */
+.box{
+width:340px;
+padding:25px;
+background:rgba(0,0,0,0.85);
+border:2px solid red;
+border-radius:16px;
+text-align:center;
+box-shadow:0 0 30px red;
+z-index:2;
+animation:fade 0.4s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+.title{
+color:red;
+font-size:34px;
+margin-bottom:10px;
+text-shadow:0 0 15px red;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+background:#120000;
+border:1px solid red;
+color:white;
+border-radius:10px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:linear-gradient(90deg,red,#5a0000);
+border:none;
+color:white;
+font-weight:bold;
+border-radius:10px;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+transform:scale(1.03);
+box-shadow:0 0 15px red;
+}
+
+/* FLUTUANTE */
+.floatBtn{
+display:none;
+position:absolute;
+width:52px;
+height:52px;
+background:red;
+border-radius:50%;
+box-shadow:0 0 30px red;
+cursor:grab;
+z-index:999;
+}
+
+/* PAINEL */
+.panel{
+display:none;
+position:absolute;
+width:320px;
+padding:12px;
+background:rgba(0,0,0,0.75);
+border:1px solid red;
+border-radius:14px;
+box-shadow:0 0 35px red;
+backdrop-filter:blur(10px);
+animation:open 0.2s ease;
+}
+
+@keyframes open{
+from{opacity:0; transform:translateY(10px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* ABAS */
+.tabs{
+display:flex;
+gap:5px;
+margin-bottom:10px;
+}
+
+.tab{
+flex:1;
+padding:7px;
+font-size:10px;
+text-align:center;
+background:#120000;
+border:1px solid red;
+color:white;
+cursor:pointer;
+border-radius:6px;
+}
+
+.tab.active{
+background:red;
+box-shadow:0 0 10px red;
+}
+
+/* CONTEÚDO */
+.content{
+display:none;
+}
+
+.content.active{
+display:block;
+}
+
+/* OPÇÕES */
+.opt{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:9px;
+margin-top:7px;
+background:#120000;
+border:1px solid red;
+border-radius:8px;
+color:white;
+font-size:11px;
+}
+
+/* SWITCH */
+.sw{
+width:32px;
+height:16px;
+background:#333;
+border-radius:50px;
+position:relative;
+cursor:pointer;
+}
+
+.sw::before{
+content:'';
+position:absolute;
+width:12px;
+height:12px;
+background:white;
+border-radius:50%;
+top:2px;
+left:2px;
+transition:0.2s;
+}
+
+.sw.active{
+background:red;
+box-shadow:0 0 12px red;
+}
+
+.sw.active::before{
+left:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+<div class="title">LOGIN</div>
+<input id="user" placeholder="USUÁRIO">
+<button onclick="checkLogin()">ENTRAR</button>
+</div>
+
+<!-- SENHA -->
+<div class="box" id="passBox" style="display:none;">
+<div class="title">SENHA</div>
+<input id="pass" type="password" placeholder="SENHA">
+<button onclick="checkPass()">CONFIRMAR</button>
+</div>
+
+<!-- BOTÃO FLUTUANTE -->
+<div class="floatBtn" id="btn"></div>
+
+<!-- PAINEL -->
+<div class="panel" id="panel">
+
+<div class="tabs">
+<div class="tab active" onclick="tab(0)">ESP</div>
+<div class="tab" onclick="tab(1)">CONTROLE</div>
+<div class="tab" onclick="tab(2)">FUNÇÕES</div>
+</div>
+
+<div class="content active">
+<div class="opt">ESP LINHA <div class="sw"></div></div>
+<div class="opt">ESP ESQUELETO <div class="sw"></div></div>
+<div class="opt">ESP CAIXA <div class="sw"></div></div>
+<div class="opt">ESP VIDA <div class="sw"></div></div>
+</div>
+
+<div class="content">
+<div class="opt">AIMFOV <div class="sw"></div></div>
+<div class="opt">AIMLOCK <div class="sw"></div></div>
+<div class="opt">AIMBOT LEGIT <div class="sw"></div></div>
+<div class="opt">MIRA DIFERENTE <div class="sw"></div></div>
+</div>
+
+<div class="content">
+<div class="opt">HEADTRICK <div class="sw"></div></div>
+<div class="opt">SPEED HACK <div class="sw"></div></div>
+<div class="opt">CONTROLE DE RECUO <div class="sw"></div></div>
+<div class="opt">WALLHACK <div class="sw"></div></div>
+</div>
+
+</div>
+
+<script>
+
+/* LOGIN */
+function checkLogin(){
+let u=document.getElementById("user").value;
+
+if(u==="7 XITERS"){
+document.getElementById("loginBox").style.display="none";
+document.getElementById("passBox").style.display="block";
+}
+}
+
+function checkPass(){
+let p=document.getElementById("pass").value;
+
+if(p==="7 XITERS"){
+document.getElementById("passBox").style.display="none";
+document.getElementById("btn").style.display="block";
+}
+}
+
+/* PAINEL */
+const btn=document.getElementById("btn");
+const panel=document.getElementById("panel");
+
+/* ABRIR */
+btn.onclick=()=>{
+panel.style.display=panel.style.display==="block"?"none":"block";
+};
+
+/* FECHAR CLICANDO FORA */
+document.addEventListener("click",(e)=>{
+if(!panel.contains(e.target) && !btn.contains(e.target)){
+panel.style.display="none";
+}
+});
+
+/* -------------------------
+   🧲 DRAG SUAVE (INÉRCIA)
+--------------------------*/
+
+let drag=false;
+let ox=0,oy=0;
+
+let targetX=120;
+let targetY=120;
+let currentX=120;
+let currentY=120;
+
+btn.onmousedown=(e)=>{
+drag=true;
+ox=e.clientX-targetX;
+oy=e.clientY-targetY;
+};
+
+document.onmouseup=()=>drag=false;
+
+document.addEventListener("mousemove",(e)=>{
+if(!drag) return;
+
+targetX=e.clientX-ox;
+targetY=e.clientY-oy;
+});
+
+/* animação suave */
+function animate(){
+currentX += (targetX-currentX)*0.15;
+currentY += (targetY-currentY)*0.15;
+
+btn.style.left=currentX+"px";
+btn.style.top=currentY+"px";
+
+panel.style.left=(currentX+60)+"px";
+panel.style.top=(currentY-10)+"px";
+
+requestAnimationFrame(animate);
+}
+animate();
+
+/* ABAS */
+function tab(i){
+let t=document.querySelectorAll(".tab");
+let c=document.querySelectorAll(".content");
+
+t.forEach(x=>x.classList.remove("active"));
+c.forEach(x=>x.classList.remove("active"));
+
+t[i].classList.add("active");
+c[i].classList.add("active");
+}
+
+/* SWITCH */
+document.querySelectorAll(".sw").forEach(s=>{
+s.onclick=()=>s.classList.toggle("active");
+});
+
+</script>
+
+</body>
+</html>
